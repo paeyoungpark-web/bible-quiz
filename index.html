@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>성경 인물 퀴즈 게임</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --bg-color: #f4f7f6;
+        }
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .game-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+        .hint {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+            line-height: 1.6;
+            min-height: 80px;
+        }
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover { background-color: #357abd; }
+        .score { margin-top: 1rem; color: #666; }
+        .message { margin-top: 1rem; font-weight: bold; height: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>📖 성경 인물 퀴즈</h1>
+    <div class="hint" id="hint-box">문제가 여기에 표시됩니다.</div>
+    <input type="text" id="answer-input" placeholder="정답을 입력하세요" autocomplete="off">
+    <br>
+    <button onclick="checkAnswer()">정답 확인</button>
+    <div class="message" id="message"></div>
+    <div class="score">현재 점수: <span id="score">0</span></div>
+</div>
+
+<script>
+    const quizData = [
+        { hint: "최초의 인간이며 아담의 아내입니다.", answer: "하와" },
+        { hint: "방주를 만들어 대홍수 속에서 가족과 동물들을 구했습니다.", answer: "노아" },
+        { hint: "믿음의 조상이라 불리며, 이삭의 아버지입니다.", answer: "아브라함" },
+        { hint: "홍해를 가르고 이스라엘 백성을 애굽에서 이끌어냈습니다.", answer: "모세" },
+        { hint: "물맷돌로 거인 골리앗을 쓰러뜨린 이스라엘의 왕입니다.", answer: "다윗" },
+        { hint: "사자 굴 속에 던져졌으나 하나님이 구해주셨습니다.", answer: "다니엘" },
+        { hint: "예수님의 어머니입니다.", answer: "마리아" }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    const hintBox = document.getElementById('hint-box');
+    const answerInput = document.getElementById('answer-input');
+    const message = document.getElementById('message');
+    const scoreDisplay = document.getElementById('score');
+
+    function loadQuiz() {
+        if (currentIdx < quizData.length) {
+            hintBox.innerText = `힌트: ${quizData[currentIdx].hint}`;
+            answerInput.value = '';
+            message.innerText = '';
+        } else {
+            hintBox.innerText = "🎉 모든 문제를 풀었습니다!";
+            answerInput.style.display = 'none';
+            document.querySelector('button').style.display = 'none';
+        }
+    }
+
+    function checkAnswer() {
+        const userAnswer = answerInput.value.trim();
+        if (userAnswer === quizData[currentIdx].answer) {
+            score += 10;
+            message.style.color = 'green';
+            message.innerText = "정답입니다! ✨";
+            currentIdx++;
+            scoreDisplay.innerText = score;
+            setTimeout(loadQuiz, 1000);
+        } else {
+            message.style.color = 'red';
+            message.innerText = "틀렸습니다. 다시 생각해보세요! 🧐";
+        }
+    }
+
+    // 엔터키 지원
+    answerInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkAnswer();
+    });
+
+    loadQuiz();
+</script>
+
+</body>
+</html>
